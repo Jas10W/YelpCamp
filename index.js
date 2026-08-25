@@ -15,8 +15,13 @@ app.use(express.static(path.join(__dirname, "public")));
 app.get("/", (req, res) => {
   res.send("It's working.");
 });
-app.get("/home", (req, res) => {
-  res.render("campgrounds/index", { pageTitle: "Home page" });
+app.get("/home", async (req, res, next) => {
+  try {
+    const campgrounds = await Campground.find({});
+    res.render("campgrounds/index", { pageTitle: "Home page", campgrounds });
+  } catch (err) {
+    next(err);
+  }
 });
 
 app.get("/campgrounds/new", (req, res) => {
