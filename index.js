@@ -10,6 +10,7 @@ const {
   validateCampgroundId,
   loadCampground,
 } = require("./middleware/campground");
+const { translateError, errorResponseHandler } = require("./middleware/error");
 
 // Express Config
 app.set("views", path.join(__dirname, "views"));
@@ -61,6 +62,11 @@ app.get(
     });
   },
 );
+
+// Error handling
+
+app.use(translateError);
+app.use(errorResponseHandler);
 
 // Server listening
 const db = mongoose.connection;

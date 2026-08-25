@@ -1,0 +1,14 @@
+<%- include('../partials/header', {pageTitle}) %>
+<%- include('../partials/navbar', {transparent: false}) %>
+
+<div class="error-show text-light">
+  <div class="container d-flex flex-column align-items-center m-5 gap-4">
+
+    <div class="row">
+      <h3> Error Status Code: <%=status%></h3>
+    </div>
+    <div class="row">
+      <h3> Error Message: <%=msg%></h3>
+    </div>
+  </div>
+</div>
