@@ -12,3 +12,23 @@ body {
   background-attachment: fixed;
 }
 
+.campground-list li {
+    margin-bottom: 0.5rem;
+}
+
+.campground-list a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.campground-list a:hover {
+    background-color: rgba(209, 203, 27, 0.153);
+}
+
+.campground-details {
+  background-color: rgba(128, 128, 128, 0.268);
+  border-radius: 50px;
+}

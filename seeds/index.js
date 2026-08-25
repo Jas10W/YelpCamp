@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const Campground = require("../models/campground");
 const campgroundDummy = require("./campgroundDummy");
+require("dotenv").config();
 
 const db = mongoose.connection;
 db.on("disconnected", () => {
@@ -12,7 +13,7 @@ db.on("error", (err) => {
 
 async function main() {
   try {
-    await mongoose.connect("mongodb://127.0.0.1:27017/YelpCamp");
+    await mongoose.connect(process.env.MONGODB_URI);
     console.log("MongoDB connected.");
 
     await Campground.deleteMany({});

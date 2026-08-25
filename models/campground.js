@@ -33,6 +33,14 @@ const campgroundSchema = new Schema(
   { timestamps: true },
 );
 
+campgroundSchema.virtual("displayTitle").get(function () {
+  return this.title.charAt(0).toUpperCase() + this.title.slice(1);
+});
+
+campgroundSchema.virtual("displayLocation").get(function () {
+  return this.location.charAt(0).toUpperCase() + this.location.slice(1);
+});
+
 const Campground = mongoose.model("Campground", campgroundSchema);
 
 module.exports = Campground;

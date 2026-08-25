@@ -2,7 +2,14 @@ const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
 const path = require("path");
+require("dotenv").config();
+const port = Number(process.env.PORT) || 3000;
+
 const Campground = require("./models/campground");
+const {
+  validateCampgroundId,
+  loadCampground,
+} = require("./middleware/campground");
 
 // Express Config
 app.set("views", path.join(__dirname, "views"));
@@ -15,7 +22,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.get("/", (req, res) => {
   res.send("It's working.");
 });
-app.get("/home", async (req, res, next) => {
+app.get("/campgrounds", async (req, res, next) => {
   try {
     const campgrounds = await Campground.find({});
     res.render("campgrounds/index", { pageTitle: "Home page", campgrounds });
@@ -37,11 +44,23 @@ app.post("/campgrounds", async (req, res, next) => {
       location,
     });
     await camp.save();
-    res.status(300).redirect("/home");
+    res.status(303).redirect("/campgrounds");
   } catch (err) {
     next(err);
   }
 });
+
+app.get(
+  "/campgrounds/:id",
+  validateCampgroundId,
+  loadCampground,
+  (req, res) => {
+    res.render("campgrounds/details", {
+      pageTitle: `Campground: ${req.campground.displayTitle}`,
+      campground: req.campground,
+    });
+  },
+);
 
 // Server listening
 const db = mongoose.connection;
@@ -54,10 +73,10 @@ db.on("error", (err) => {
 
 async function main() {
   try {
-    await mongoose.connect("mongodb://127.0.0.1:27017/YelpCamp");
+    await mongoose.connect(process.env.MONGODB_URI);
     console.log("MongoDB connected.");
-    app.listen(3000, () => {
-      console.log("Listening on port 3000");
+    app.listen(port, () => {
+      console.log(`Listening on port ${port}`);
     });
   } catch (err) {
     console.log("Startup Failed: ", err);

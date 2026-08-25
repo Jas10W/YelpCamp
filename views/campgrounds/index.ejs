@@ -1,12 +1,16 @@
 <%- include('../partials/header', {pageTitle}) %>
+<%- include('../partials/navbar',{transparent: true}) %>
 
 <div class="container">
-  <%- include('../partials/navbar',{transparent: true}) %>
 
   <h3 class="text-light text-center m-3">Welcome to Campground</h3>
-  <ul class="text-white fs-6">
+  <ul class="text-white fs-6 campground-list">
     <% for (const camp of campgrounds) {%>
-    <li> <%= camp.title[0].toUpperCase() + camp.title.slice(1) %></li>
+    <li>
+      <a href="/campgrounds/<%= camp._id %>">
+        <%= camp.displayTitle %>
+      </a>
+    </li>
     <% } %>
   </ul>
 </div>

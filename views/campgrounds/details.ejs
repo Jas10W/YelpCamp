@@ -1,0 +1,20 @@
+<%- include('../partials/header', {pageTitle: pageTitle}) %>
+<%- include('../partials/navbar', {transparent: false}) %>
+
+<div class="container">
+
+  <div class="section campground-details p-1 m-5">
+
+    <div class="text-center text-light fs-3 m-4 ">
+      Campground Name: <%= campground.displayTitle %>
+    </div>
+    <div class="text-center text-light fs-3 my-4">
+      Location: <%= campground.displayLocation%>
+    </div>
+  </div>
+
+</div>
+
+
+
+<%- include('../partials/footer') %>
