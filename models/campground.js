@@ -1,0 +1,38 @@
+const mongoose = require("mongoose");
+const Schema = mongoose.Schema;
+
+const campgroundSchema = new Schema(
+  {
+    title: {
+      type: String,
+      required: true,
+      lowercase: true,
+      trim: true,
+      minLength: 3,
+      maxLength: 20,
+    },
+    price: {
+      type: Number,
+      required: true,
+      min: 0,
+      index: true,
+    },
+    description: {
+      type: String,
+      trim: true,
+      maxLength: 10_000,
+    },
+    location: {
+      type: String,
+      required: true,
+      trim: true,
+      lowercase: true,
+      index: true,
+    },
+  },
+  { timestamps: true },
+);
+
+const Campground = mongoose.model("Campground", campgroundSchema);
+
+module.exports = Campground;
