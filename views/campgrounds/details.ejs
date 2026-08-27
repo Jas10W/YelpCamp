@@ -21,6 +21,13 @@
     <div class="text-center text-light fs-3 my-4">
       Location: <%= campground.displayLocation%>
     </div>
+    <div class="text-center text-light my-4 d-flex justify-content-center gap-5 ">
+      <a href="/campgrounds/<%=campground._id%>/edit" class="btn btn-primary">Edit</a>
+      <a href="/campgrounds" class="btn btn-secondary">Go back</a>
+      <form action="/campgrounds/<%=campground._id%>?_method=DELETE" method="post">
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+    </div>
   </div>
 
 </div>
