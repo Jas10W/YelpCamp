@@ -3,10 +3,20 @@
 
 <div class="container">
 
-  <div class="section campground-details p-1 m-5">
 
-    <div class="text-center text-light fs-3 m-4 ">
-      Campground Name: <%= campground.displayTitle %>
+  <div class="text-center text-light fs-1 m-4 ">
+    Campground Details
+  </div>
+
+  <div class="section campground-details p-1 m-5">
+    <div class="text-center text-light fs-3 m-4">
+      Name: <%= campground.displayTitle %>
+    </div>
+    <div class="text-center text-light fs-3 m-4">
+      Price: <%= campground.price %>
+    </div>
+    <div class="text-center text-light fs-3 m-4">
+      Description: <%= campground.description %>
     </div>
     <div class="text-center text-light fs-3 my-4">
       Location: <%= campground.displayLocation%>

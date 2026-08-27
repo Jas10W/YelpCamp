@@ -1,11 +1,11 @@
 const mongoose = require("mongoose");
 const Campground = require("../models/campground");
+const AppError = require("../errors/AppError");
 
 const validateCampgroundId = (req, res, next) => {
   const { id } = req.params;
   if (!mongoose.isValidObjectId(id)) {
-    const invalidID = new Error("Invalid Campground ID");
-    return next(invalidID);
+    return next(new AppError("Invalid Campground ID", 400));
   }
   next();
 };
@@ -15,13 +15,13 @@ const loadCampground = async (req, res, next) => {
     const { id } = req.params;
     const campground = await Campground.findById(id);
     if (!campground) {
-      const err = new Error("Campground not found.");
-      return next(err);
+      return next(new AppError("Campground not found", 404));
     }
     req.campground = campground;
     next();
   } catch (err) {
-    next(err);
+    console.error(err);
+    next(new AppError("Database Operation failed.", 500, { cause: err }));
   }
 };
 

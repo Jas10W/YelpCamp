@@ -6,19 +6,20 @@ const translateError = (err, req, res, next) => {
     return next(err);
   }
   if (err instanceof mongoose.Error.CastError) {
-    return next(new AppError("Invalid product data", 400, { cause: err }));
+    return next(new AppError("Invalid campground data", 400, { cause: err }));
   }
   if (err instanceof mongoose.Error.ValidationError) {
-    return next(new AppError("Invalid product data", 400, { cause: err }));
+    return next(new AppError("Invalid campground data", 400, { cause: err }));
   }
   next(err);
 };
 
 const errorResponseHandler = (err, req, res, next) => {
   const status = err.status || 500;
+  const msg = err.message || "Something went wrong.";
 
-  res.status(status).render("campgrounds/errors", {
-    pageTitle: "Error!",
+  res.status(status).render("error", {
+    pageTitle: "Error Page!",
     msg: err.message,
     status,
   });

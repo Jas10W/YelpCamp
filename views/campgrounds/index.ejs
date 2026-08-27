@@ -3,12 +3,12 @@
 
 <div class="container">
 
-  <h3 class="text-light text-center m-3">Welcome to Campground</h3>
-  <ul class="text-white fs-6 campground-list">
-    <% for (const camp of campgrounds) {%>
+  <h3 class="text-light text-center m-3 py-5">Welcome to Campground</h3>
+  <ul class="text-white campground-list">
+    <% for (const campground of campgrounds) {%>
     <li>
-      <a href="/campgrounds/<%= camp._id %>">
-        <%= camp.displayTitle %>
+      <a href="/campgrounds/<%= campground._id %>">
+        <%= campground.displayTitle %>
       </a>
     </li>
     <% } %>

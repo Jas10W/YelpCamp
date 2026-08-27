@@ -4,6 +4,7 @@ const mongoose = require("mongoose");
 const path = require("path");
 require("dotenv").config();
 const port = Number(process.env.PORT) || 3000;
+const AppError = require("./errors/AppError");
 
 const Campground = require("./models/campground");
 const {
@@ -21,8 +22,9 @@ app.use(express.static(path.join(__dirname, "public")));
 
 // routes
 app.get("/", (req, res) => {
-  res.send("It's working.");
+  res.status(304).redirect("/campgrounds");
 });
+
 app.get("/campgrounds", async (req, res, next) => {
   try {
     const campgrounds = await Campground.find({});
@@ -65,6 +67,9 @@ app.get(
 
 // Error handling
 
+app.use((req, res, next) => {
+  next(new AppError("Page not found", 404));
+});
 app.use(translateError);
 app.use(errorResponseHandler);
 
