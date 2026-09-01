@@ -22,6 +22,10 @@ const campgroundSchema = new Schema(
       trim: true,
       maxLength: 10_000,
     },
+    image: {
+      type: String,
+      required: true,
+    },
     location: {
       type: String,
       required: true,

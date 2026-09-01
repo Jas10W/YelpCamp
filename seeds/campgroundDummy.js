@@ -355,4 +355,8 @@ const campgroundDummyData = [
   },
 ];
 
+campgroundDummyData.forEach((campground) => {
+  campground.image = `https://picsum.photos/600/400?random=${Math.random()}`;
+});
+
 module.exports = campgroundDummyData;

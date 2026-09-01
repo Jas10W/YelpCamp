@@ -12,39 +12,32 @@ body {
   background-attachment: fixed;
 }
 
-.campground-list li {
-  margin-bottom: 0.5rem;
-  list-style: none;
-}
-
-.campground-list {
-  /* background-color: orange; */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-
-  width: min(100%, 600px);
-  margin: 0 auto;
-}
-
-.campground-list a {
-  display: block;
-  padding: 0.5rem 10rem;
-  color: white;
-  text-decoration: none;
-  border-radius: 10px;
-}
-
-.campground-list a:hover {
-  background-color: rgba(209, 203, 27, 0.153);
-}
-
 .campground-details {
   background-color: rgba(128, 128, 128, 0.268);
   border-radius: 50px;
 }
 
-.campground-form{
+.campground-form {
   max-width: 450px;
+}
+
+.campground-card {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.campground-card:hover {
+  transform: translateY(-4px);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.campground-card img{
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
 }
