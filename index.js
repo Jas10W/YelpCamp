@@ -5,6 +5,7 @@ const path = require("path");
 require("dotenv").config();
 const port = Number(process.env.PORT) || 3000;
 const methodOverride = require("method-override");
+const ejsMate = require("ejs-mate");
 
 const AppError = require("./errors/AppError");
 const Campground = require("./models/campground");
@@ -17,10 +18,15 @@ const { translateError, errorResponseHandler } = require("./middleware/error");
 // Express Config
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
+app.engine("ejs", ejsMate);
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
 app.use(methodOverride("_method"));
+app.use((req, res, next) => {
+  res.locals.transparent = false;
+  next();
+});
 
 // routes
 app.get("/", (req, res) => {
@@ -30,7 +36,11 @@ app.get("/", (req, res) => {
 app.get("/campgrounds", async (req, res, next) => {
   try {
     const campgrounds = await Campground.find({});
-    res.render("campgrounds/index", { pageTitle: "Home page", campgrounds });
+    res.render("campgrounds/index", {
+      pageTitle: "Home page",
+      transparent: true,
+      campgrounds,
+    });
   } catch (err) {
     next(err);
   }

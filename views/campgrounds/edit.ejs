@@ -1,5 +1,4 @@
-<%- include('../partials/header', {pageTitle}) %>
-<%- include('../partials/navbar', {transparent: false}) %>
+<% layout('layouts/boilerplate') %>
 <div class="container-fluid ">
 
   <main class="d-flex flex-column align-items-center text-white my-3">
@@ -29,11 +28,9 @@
 
       <div class="text-center d-flex align-self-center gap-5">
         <button class="btn btn-success" type="submit">Submit</button>
-        <a href="/campgrounds/<%=campground._id %>" class="btn btn-secondary">Go Back</a>
+        <a href="/campgrounds/<%=campground._id%>" class="btn btn-secondary">Go Back</a>
       </div>
     </form>
 
   </main>
 </div>
-
-<%- include('../partials/footer') %>
