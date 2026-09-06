@@ -2,12 +2,16 @@
 
 <div class="error-show text-light">
   <div class="container d-flex flex-column align-items-center m-5 gap-4">
-
-    <div class="row">
-      <h3> Error Status Code: <%=status%></h3>
-    </div>
-    <div class="row">
-      <h3> Error Message: <%=msg%></h3>
+    <div class="alert alert-danger " role="alert">
+      <h2 class="alert-heading text-center">Error</h2>
+      <hr>
+      <p>
+      <h3 class="p-2 text-center"> Error Status Code: <%=status%></h3>
+      <h3 class="p-2 text-center"> Error Message: <%=msg%></h3>
+      </p>
+      <p class="p-2">
+      <h5><%= stack %></h5>
+      </p>
     </div>
   </div>
 </div>

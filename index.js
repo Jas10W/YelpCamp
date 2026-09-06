@@ -12,6 +12,7 @@ const Campground = require("./models/campground");
 const {
   validateCampgroundId,
   loadCampground,
+  validateCampgroundBody,
 } = require("./middleware/campground");
 const { translateError, errorResponseHandler } = require("./middleware/error");
 
@@ -49,7 +50,7 @@ app.get("/campgrounds", async (req, res, next) => {
 app.get("/campgrounds/new", (req, res) => {
   res.render("campgrounds/newCampground", { pageTitle: "New Campground" });
 });
-app.post("/campgrounds", async (req, res, next) => {
+app.post("/campgrounds", validateCampgroundBody, async (req, res, next) => {
   try {
     const { title, price, image, description, location } = req.body;
     const campground = new Campground({
@@ -89,31 +90,36 @@ app.get(
     });
   },
 );
-app.put("/campgrounds/:id", validateCampgroundId, async (req, res, next) => {
-  try {
-    const { title, price, image, description, location } = req.body;
-    const campground = await Campground.findByIdAndUpdate(
-      req.params.id,
-      {
-        title,
-        price,
-        image,
-        description,
-        location,
-      },
-      {
-        runValidators: true,
-        returnDocument: "after",
-      },
-    );
-    if (!campground) {
-      return next(new AppError("Campground not found", 404));
+app.put(
+  "/campgrounds/:id",
+  validateCampgroundId,
+  validateCampgroundBody,
+  async (req, res, next) => {
+    try {
+      const { title, price, image, description, location } = req.body;
+      const campground = await Campground.findByIdAndUpdate(
+        req.params.id,
+        {
+          title,
+          price,
+          image,
+          description,
+          location,
+        },
+        {
+          runValidators: true,
+          returnDocument: "after",
+        },
+      );
+      if (!campground) {
+        return next(new AppError("Campground not found", 404));
+      }
+      res.status(303).redirect(`/campgrounds/${req.params.id}`);
+    } catch (err) {
+      next(err);
     }
-    res.status(303).redirect(`/campgrounds/${req.params.id}`);
-  } catch (err) {
-    next(err);
-  }
-});
+  },
+);
 
 app.delete("/campgrounds/:id", validateCampgroundId, async (req, res, next) => {
   try {
@@ -130,9 +136,10 @@ app.delete("/campgrounds/:id", validateCampgroundId, async (req, res, next) => {
 
 // Error handling
 
-app.use((req, res, next) => {
+app.all("/{*path}", (req, res, next) => {
   next(new AppError("Page not found", 404));
 });
+
 app.use(translateError);
 app.use(errorResponseHandler);
 

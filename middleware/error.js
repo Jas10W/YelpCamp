@@ -17,11 +17,12 @@ const translateError = (err, req, res, next) => {
 const errorResponseHandler = (err, req, res, next) => {
   const status = err.status || 500;
   const msg = err.message || "Something went wrong.";
-
+  
   res.status(status).render("error", {
     pageTitle: "Error Page!",
     msg: err.message,
     status,
+    stack: err.stack,
   });
 };
 
