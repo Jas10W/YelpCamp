@@ -51,10 +51,11 @@ app.get("/campgrounds/new", (req, res) => {
 });
 app.post("/campgrounds", async (req, res, next) => {
   try {
-    const { title, price, description, location } = req.body;
+    const { title, price, image, description, location } = req.body;
     const campground = new Campground({
       title,
       price,
+      image,
       description,
       location,
     });
@@ -90,12 +91,13 @@ app.get(
 );
 app.put("/campgrounds/:id", validateCampgroundId, async (req, res, next) => {
   try {
-    const { title, price, description, location } = req.body;
+    const { title, price, image, description, location } = req.body;
     const campground = await Campground.findByIdAndUpdate(
       req.params.id,
       {
         title,
         price,
+        image,
         description,
         location,
       },
