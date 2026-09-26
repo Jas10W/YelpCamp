@@ -9,16 +9,25 @@
       <div>
         <label for="title" class="form-label">Title</label>
         <input type="text" id="title" class="form-control" placeholder="Title" name="title" minlength="3" required value="<%= campground.title %>">
+        <div class="valid-feedback">
+          Looks good!
+        </div>
       </div>
 
       <div>
         <label for="price" class="form-label">Price</label>
         <input type="number" id="price" class="form-control" placeholder="Price" name="price" min="0" required value="<%= campground.price %>">
+        <div class="valid-feedback">
+          Looks good!
+        </div>
       </div>
 
       <div>
         <label for="image" class="form-label">Image</label>
-        <input type="url" id="image" class="form-control" placeholder="Image URL" name="image" value="<%= campground.image %>" required>
+        <input type="url" id="image" class="form-control" placeholder="Image URL" name="image" required value="<%= campground.image %>">
+        <div class="valid-feedback">
+          Looks good!
+        </div>
       </div>
 
       <div>
@@ -29,6 +38,9 @@
       <div>
         <label for="location" class="form-label">Location</label>
         <input type="text" id="location" class="form-control" placeholder="Location" name="location" required value="<%= campground.location %>">
+        <div class="valid-feedback">
+          Looks good!
+        </div>
       </div>
 
       <div class="text-center d-flex align-self-center gap-5">

@@ -42,8 +42,12 @@ body {
   object-fit: cover;
 }
 
-.campground-card-show-img{
+.campground-card-show-img {
   width: 70%;
   height: 400px;
   object-fit: cover;
+}
+
+.card-text {
+  overflow-wrap: anywhere;
 }

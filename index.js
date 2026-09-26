@@ -9,10 +9,12 @@ const ejsMate = require("ejs-mate");
 
 const AppError = require("./errors/AppError");
 const Campground = require("./models/campground");
+const Review = require("./models/review");
 const {
   validateCampgroundId,
   loadCampground,
   validateCampgroundBody,
+  validateCampgroundReview,
 } = require("./middleware/campground");
 const { translateError, errorResponseHandler } = require("./middleware/error");
 
@@ -31,7 +33,7 @@ app.use((req, res, next) => {
 
 // routes
 app.get("/", (req, res) => {
-  res.status(304).redirect("/campgrounds");
+  res.status(301).redirect("/campgrounds");
 });
 
 app.get("/campgrounds", async (req, res, next) => {
@@ -67,17 +69,22 @@ app.post("/campgrounds", validateCampgroundBody, async (req, res, next) => {
   }
 });
 
-app.get(
-  "/campgrounds/:id",
-  validateCampgroundId,
-  loadCampground,
-  (req, res) => {
+app.get("/campgrounds/:id", validateCampgroundId, async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const campground = await Campground.findById(id).populate("reviews");
+    if (!campground) {
+      return next(new AppError("Campground not found", 404));
+    }
     res.render("campgrounds/details", {
-      pageTitle: `Campground: ${req.campground.displayTitle}`,
-      campground: req.campground,
+      pageTitle: `Campground: ${campground.title}`,
+      campground,
     });
-  },
-);
+  } catch (err) {
+    console.error(err);
+    next(new AppError("Database Operation failed.", 500, { cause: err }));
+  }
+});
 
 app.get(
   "/campgrounds/:id/edit",
@@ -121,6 +128,30 @@ app.put(
   },
 );
 
+app.post(
+  "/campgrounds/:id/reviews",
+  validateCampgroundId,
+  loadCampground,
+  validateCampgroundReview,
+  async (req, res, next) => {
+    const session = await mongoose.startSession();
+    try {
+      await session.withTransaction(async () => {
+        const review = new Review(req.body.review);
+        await review.save({ session });
+
+        req.campground.reviews.push(review._id);
+        await req.campground.save({ session });
+      });
+      res.redirect(`/campgrounds/${req.campground._id}`);
+    } catch (err) {
+      next(err);
+    } finally {
+      await session.endSession();
+    }
+  },
+);
+
 app.delete("/campgrounds/:id", validateCampgroundId, async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -134,6 +165,34 @@ app.delete("/campgrounds/:id", validateCampgroundId, async (req, res, next) => {
   }
 });
 
+app.delete(
+  "/campgrounds/:id/reviews/:reviewId",
+  validateCampgroundId,
+  async (req, res, next) => {
+    const { id, reviewId } = req.params;
+    if (!mongoose.isValidObjectId(reviewId)) {
+      return next(new AppError("Invalid Review ID", 400));
+    }
+    const session = await mongoose.startSession();
+    try {
+      await session.withTransaction(async () => {
+        await Review.findByIdAndDelete(reviewId).session(session);
+        await Campground.findByIdAndUpdate(
+          id,
+          {
+            $pull: { reviews: reviewId },
+          },
+          { session },
+        );
+      });
+      res.redirect(`/campgrounds/${id}`);
+    } catch (err) {
+      next(err);
+    } finally {
+      await session.endSession();
+    }
+  },
+);
 // Error handling
 
 app.all("/{*path}", (req, res, next) => {

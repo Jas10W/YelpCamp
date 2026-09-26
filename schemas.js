@@ -1,11 +1,18 @@
 const Joi = require("joi");
 
 const campgroundSchema = Joi.object({
-  title: Joi.string().min(3).required(),
+  title: Joi.string().min(3).trim().required(),
   price: Joi.number().integer().empty("").min(0).required(),
-  image: Joi.string().required(),
-  description: Joi.string().max(10_000),
-  location: Joi.string().required(),
+  image: Joi.string().uri().trim().required(),
+  description: Joi.string().trim().max(10_000),
+  location: Joi.string().trim().required(),
 });
 
-module.exports = { campgroundSchema };
+const reviewSchema = Joi.object({
+  review: Joi.object({
+    rating: Joi.number().integer().min(1).max(5).required(),
+    body: Joi.string().min(3).max(500).trim().required(),
+  }).required(),
+});
+
+module.exports = { campgroundSchema, reviewSchema };

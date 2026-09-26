@@ -1,12 +1,12 @@
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
+const Review = require("./review");
 
 const campgroundSchema = new Schema(
   {
     title: {
       type: String,
       required: true,
-      lowercase: true,
       trim: true,
       minLength: 3,
       maxLength: 20,
@@ -33,16 +33,29 @@ const campgroundSchema = new Schema(
       lowercase: true,
       index: true,
     },
+    reviews: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: "Review",
+      },
+    ],
   },
   { timestamps: true },
 );
 
-campgroundSchema.virtual("displayTitle").get(function () {
-  return this.title.charAt(0).toUpperCase() + this.title.slice(1);
-});
-
 campgroundSchema.virtual("displayLocation").get(function () {
   return this.location.charAt(0).toUpperCase() + this.location.slice(1);
+});
+
+campgroundSchema.post("findOneAndDelete", async (campground) => {
+  console.log(campground);
+  if (campground) {
+    await Review.deleteMany({
+      _id: {
+        $in: campground.reviews,
+      },
+    });
+  }
 });
 
 const Campground = mongoose.model("Campground", campgroundSchema);
