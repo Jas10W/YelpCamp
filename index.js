@@ -8,12 +8,15 @@ require("dotenv").config();
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const cookieParser = require("cookie-parser");
+const session = require("express-session");
+const flash = require("connect-flash");
 
 const AppError = require("./errors/AppError");
 const { translateError, errorResponseHandler } = require("./middleware/error");
 
 const campgroundRoutes = require("./routes/campgrounds");
 const reviewRoutes = require("./routes/reviews");
+const demoRoutes = require("./routes/demo");
 
 // Express Config
 app.set("views", path.join(__dirname, "views"));
@@ -28,6 +31,17 @@ app.use((req, res, next) => {
   res.locals.transparent = false;
   next();
 });
+app.use(
+  session({
+    secret: process.env.COOKIE_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    },
+  }),
+);
+app.use(flash());
 
 // routes
 app.get("/", (req, res) => {
@@ -36,17 +50,7 @@ app.get("/", (req, res) => {
 
 app.use("/campgrounds", campgroundRoutes);
 app.use("/campgrounds/:id/reviews", reviewRoutes);
-
-app.get("/cookies", (req, res) => {
-  res.cookie("name", "Jas");
-  res.cookie("fruit", "Apples", { signed: true });
-
-  let name = req.cookies.name || "No-name";
-  res.send(`Hey ${name}`);
-});
-app.get("/verifyCookies", (req, res) => {
-  res.send(req.signedCookies);
-});
+app.use("/demo", demoRoutes);
 
 // Error handling
 app.all("/{*path}", (req, res, next) => {
