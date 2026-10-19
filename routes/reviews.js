@@ -11,6 +11,7 @@ const {
   loadCampground,
   validateCampgroundReview,
 } = require("../middleware/campground");
+const AppError = require("../errors/AppError");
 
 router.post(
   "/",
@@ -27,6 +28,7 @@ router.post(
         req.campground.reviews.push(review._id);
         await req.campground.save({ session });
       });
+      req.flash("success", "Added Review Successfully.");
       res.redirect(`/campgrounds/${req.campground._id}`);
     } catch (err) {
       next(err);
@@ -53,6 +55,7 @@ router.delete("/:reviewId", validateCampgroundId, async (req, res, next) => {
         { session },
       );
     });
+    req.flash("success", "Deleted Review Successfully.");
     res.redirect(`/campgrounds/${id}`);
   } catch (err) {
     next(err);

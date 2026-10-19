@@ -27,10 +27,6 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
 app.use(methodOverride("_method"));
 app.use(cookieParser(process.env.COOKIE_SECRET));
-app.use((req, res, next) => {
-  res.locals.transparent = false;
-  next();
-});
 app.use(
   session({
     secret: process.env.COOKIE_SECRET,
@@ -42,6 +38,12 @@ app.use(
   }),
 );
 app.use(flash());
+app.use((req, res, next) => {
+  res.locals.transparent = false;
+  res.locals.success = req.flash("success");
+  res.locals.error = req.flash("error");
+  next();
+});
 
 // routes
 app.get("/", (req, res) => {

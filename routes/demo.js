@@ -34,7 +34,7 @@ router.get("/greet", (req, res) => {
 });
 
 router.get("/flashList", function (req, res) {
-  res.render("flash", { message: req.flash("info") });
+  res.render("flashDemo", { message: req.flash("info") });
 });
 
 router.get("/flash", function (req, res) {

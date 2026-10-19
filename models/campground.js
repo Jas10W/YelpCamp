@@ -48,7 +48,6 @@ campgroundSchema.virtual("displayLocation").get(function () {
 });
 
 campgroundSchema.post("findOneAndDelete", async (campground) => {
-  console.log(campground);
   if (campground) {
     await Review.deleteMany({
       _id: {

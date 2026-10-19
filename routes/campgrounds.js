@@ -7,6 +7,7 @@ const {
   loadCampground,
   validateCampgroundBody,
 } = require("../middleware/campground");
+const AppError = require("../errors/AppError");
 
 router.get("/", async (req, res, next) => {
   try {
@@ -35,6 +36,7 @@ router.post("/", validateCampgroundBody, async (req, res, next) => {
       location,
     });
     await campground.save();
+    req.flash("success", "Campground created successfully");
     res.status(303).redirect(`/campgrounds/${campground._id}`);
   } catch (err) {
     next(err);
@@ -46,7 +48,8 @@ router.get("/:id", validateCampgroundId, async (req, res, next) => {
     const { id } = req.params;
     const campground = await Campground.findById(id).populate("reviews");
     if (!campground) {
-      return next(new AppError("Campground not found", 404));
+      req.flash("error", "Campground not found.");
+      return res.redirect("/campgrounds");
     }
     res.render("campgrounds/details", {
       pageTitle: `Campground: ${campground.title}`,
@@ -88,6 +91,7 @@ router.put(
       if (!campground) {
         return next(new AppError("Campground not found", 404));
       }
+      req.flash("success", "Updated Campground Successfully.");
       res.status(303).redirect(`/campgrounds/${req.params.id}`);
     } catch (err) {
       next(err);
@@ -102,6 +106,7 @@ router.delete("/:id", validateCampgroundId, async (req, res, next) => {
     if (!campground) {
       return next(new AppError("Campground not found", 404));
     }
+    req.flash("success", "Campground deleted Successfully.");
     res.status(303).redirect("/campgrounds");
   } catch (err) {
     next(err);

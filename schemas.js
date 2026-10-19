@@ -4,7 +4,7 @@ const campgroundSchema = Joi.object({
   title: Joi.string().min(3).trim().required(),
   price: Joi.number().integer().empty("").min(0).required(),
   image: Joi.string().uri().trim().required(),
-  description: Joi.string().trim().max(10_000),
+  description: Joi.string().trim().max(10_000).required(),
   location: Joi.string().trim().required(),
 });
 

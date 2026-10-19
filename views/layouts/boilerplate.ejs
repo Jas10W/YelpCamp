@@ -11,27 +11,13 @@
 
 <body class="d-flex flex-column min-vh-100">
   <%- include('../partials/navbar', {transparent}) %>
+  <%- include("../partials/flash") %>
   <%-body%>
   <%- include('../partials/footer') %>
   <script src="/js/bootstrap.min.js"></script>
   <script src="/js/rating.js"></script>
-  <script>
-    (() => {
-      'use strict'
+  <script src="/js/validateForm.js">
 
-      const forms = document.querySelectorAll('.needs-validation')
-
-      Array.from(forms).forEach(form => {
-        form.addEventListener('submit', event => {
-          if (!form.checkValidity()) {
-            event.preventDefault()
-            event.stopPropagation()
-          }
-
-          form.classList.add('was-validated')
-        }, false)
-      })
-    })()
   </script>
 </body>
 
