@@ -1,7 +1,6 @@
 const mongoose = require("mongoose");
 const Campground = require("../models/campground");
 const campgroundDummy = require("./campgroundDummy");
-require("dotenv").config();
 
 const db = mongoose.connection;
 db.on("disconnected", () => {

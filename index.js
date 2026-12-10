@@ -4,7 +4,6 @@ const mongoose = require("mongoose");
 const path = require("path");
 const port = Number(process.env.PORT) || 3000;
 
-require("dotenv").config();
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const cookieParser = require("cookie-parser");
